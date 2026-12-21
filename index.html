@@ -24,17 +24,18 @@
 </svg>
 
 <header class="nav">
-  <a class="nav__logo" href="#top" aria-label="ZOLA, наверх">ZOLA</a>
+  <a class="nav__logo" href="#main" aria-label="ZOLA, наверх">ZOLA</a>
   <ul class="nav__links">
     <li><a href="#about">О ресторане</a></li>
     <li><a href="#set">Сет</a></li>
     <li><a href="#menu">Меню</a></li>
     <li><a href="#banquets">Банкеты</a></li>
   </ul>
-  <a class="btn btn--brass nav__book" href="#book">Забронировать<svg class="ic"><use href="#i-arrow"/></svg></a>
+  <a class="btn btn--brass nav__book" href="#book">Забронировать<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </header>
 
-<main id="top">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<main id="main">
 
   <section class="hero">
     <img class="hero__bg" src="assets/hall2.jpg" alt="">
@@ -42,15 +43,15 @@
       <h1>Ужин у&nbsp;<em>живого огня</em></h1>
       <p class="lead">Мясо, рыба и&nbsp;овощи с&nbsp;углей, хлеб из&nbsp;дровяной печи. Плит на&nbsp;кухне нет.</p>
       <div class="hero__actions">
-        <a class="btn btn--brass" href="#book">Забронировать стол<svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--brass" href="#book">Забронировать стол<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn--ghost" href="#menu">Смотреть меню</a>
       </div>
     </div>
     <img class="hero__plate" src="assets/p-meat.webp" alt="Говядина с углей на лепёшке из печи">
     <ul class="hero__info">
-      <li><svg class="ic"><use href="#i-pin"/></svg>Москва, Пятницкая, 31</li>
-      <li><svg class="ic"><use href="#i-clock"/></svg>Ежедневно, 12:00&ndash;00:00</li>
-      <li><svg class="ic"><use href="#i-phone"/></svg><a href="tel:+74951204567">+7 495 120-45-67</a></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Москва, Пятницкая, 31</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Ежедневно, 12:00&ndash;00:00</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+74951204567">+7 495 120-45-67</a></li>
     </ul>
   </section>
 
@@ -79,7 +80,7 @@
       <h2 id="set-title">Ужин <em>у&nbsp;огня</em></h2>
       <p>Сет из&nbsp;пяти подач. Шеф меняет его каждую неделю.</p>
       <p class="set__price">4&nbsp;900&nbsp;₽ <span>на&nbsp;гостя</span></p>
-      <a class="btn btn--wine" href="#book">Заказать сет<svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--wine" href="#book">Заказать сет<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
     <ol class="set__list">
       <li class="course"><img src="assets/p-salad.webp" alt="Салат со свёклой и авокадо" loading="lazy"><div><h3>Свёкла с&nbsp;углей</h3><p>Хумус из&nbsp;свёклы, авокадо, руккола, лимон</p></div></li>
@@ -145,7 +146,7 @@
         <li><b>Весь зал</b><span>до&nbsp;40 гостей</span></li>
         <li><b>Сет от&nbsp;шефа</b><span>от&nbsp;4&nbsp;900&nbsp;₽ на&nbsp;гостя</span></li>
       </ul>
-      <a class="btn btn--brass" href="tel:+74951204567"><svg class="ic"><use href="#i-phone"/></svg>Обсудить банкет</a>
+      <a class="btn btn--brass" href="tel:+74951204567"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Обсудить банкет</a>
     </div>
   </section>
 
@@ -153,19 +154,19 @@
     <div class="book__info">
       <h2 id="book-title">Ждём вас <em>в&nbsp;ZOLA</em></h2>
       <ul class="contacts">
-        <li><svg class="ic"><use href="#i-pin"/></svg><span><b>Москва, Пятницкая, 31</b>5&nbsp;минут пешком от&nbsp;метро Новокузнецкая</span></li>
-        <li><svg class="ic"><use href="#i-clock"/></svg><span><b>Ежедневно, 12:00&ndash;00:00</b>Кухня работает до&nbsp;23:00</span></li>
-        <li><svg class="ic"><use href="#i-phone"/></svg><span><b><a href="tel:+74951204567">+7 495 120-45-67</a></b>Бронь и&nbsp;банкеты</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Москва, Пятницкая, 31</b>5&nbsp;минут пешком от&nbsp;метро Новокузнецкая</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span><b>Ежедневно, 12:00&ndash;00:00</b>Кухня работает до&nbsp;23:00</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span><b><a href="tel:+74951204567">+7 495 120-45-67</a></b>Бронь и&nbsp;банкеты</span></li>
       </ul>
     </div>
     <form class="form" novalidate>
       <p class="form__title">Забронировать стол</p>
       <div class="field"><label for="f-name">Имя</label><input id="f-name" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="f-phone">Телефон</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7"></div>
+      <div class="field"><label for="f-phone">Телефон</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7 900 000-00-00"></div>
       <div class="field"><label for="f-date">Дата</label><input id="f-date" name="date" type="date" required></div>
       <div class="field"><label for="f-time">Время</label><select id="f-time" name="time"><option>13:00</option><option>15:00</option><option>18:00</option><option selected>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option></select></div>
       <div class="field"><label for="f-guests">Гостей</label><select id="f-guests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7-12</option></select></div>
-      <button class="btn btn--wine" type="submit">Забронировать<svg class="ic"><use href="#i-arrow"/></svg></button>
+      <button class="btn btn--wine" type="submit">Забронировать<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       <p class="hint">Без предоплаты. Перезвоним, чтобы подтвердить.</p>
       <p class="status" role="status" aria-live="polite"></p>
     </form>

@@ -31,6 +31,10 @@ a { color: inherit; text-underline-offset: .2em; }
 ::selection { background: var(--wine); color: var(--cream); }
 :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
 .sprite { position: absolute; }
+.skip { position: absolute; left: 1rem; top: -100px; z-index: 30; padding: .6rem 1rem; background: var(--brass); color: var(--dark); }
+.skip:focus { top: 1rem; }
+section[id] { scroll-margin-top: 70px; }
+.btn, .tabs button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .ic { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
 /* buttons: pill, fill slides in, arrow moves */

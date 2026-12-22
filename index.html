@@ -5,13 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZOLA. Ресторан на живом огне</title>
 <meta name="description" content="ZOLA, ресторан на живом огне в Москве. Мясо, рыба и овощи с углей, хлеб из дровяной печи. Пятницкая, 31, каждый день с 12:00 до 00:00.">
-<meta name="theme-color" content="#14110f">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.32/dist/lenis.css">
+<meta name="theme-color" content="#120d0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23120d0b'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23cfae78'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/lenis.css">
 <link rel="stylesheet" href="styles.css">
-<link rel="preload" as="image" href="assets/hall2.jpg">
+<link rel="preload" as="image" href="assets/p-meat.webp">
 </head>
 <body>
 
@@ -24,81 +22,91 @@
 </svg>
 
 <header class="nav">
-  <a class="nav__logo" href="#main" aria-label="ZOLA, наверх">ZOLA</a>
+  <a class="nav__logo" translate="no" href="#main" aria-label="ZOLA, наверх">ZOLA</a>
   <ul class="nav__links">
     <li><a href="#about">О ресторане</a></li>
     <li><a href="#set">Сет</a></li>
     <li><a href="#menu">Меню</a></li>
     <li><a href="#banquets">Банкеты</a></li>
   </ul>
-  <a class="btn btn--brass nav__book" href="#book">Забронировать<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a class="btn btn--light nav__book" href="#book">Забронировать<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </header>
 
 <a class="skip" href="#main">Перейти к содержанию</a>
 <main id="main">
 
   <section class="hero">
-    <img class="hero__bg" src="assets/hall2.jpg" alt="">
+    <img class="hero__bg" data-depth="0.18" src="assets/table.webp" alt="" width="2560" height="1440" fetchpriority="high">
+    <canvas class="hero__embers" aria-hidden="true"></canvas>
+    <h1 class="hero__title"><span>Живой</span> <span>огонь</span></h1>
+    <img class="hero__plate" data-depth="-0.18" src="assets/p-meat.webp" alt="Вырезка с углей на горячей лепёшке" width="1045" height="883" fetchpriority="high">
+    <img class="hero__side hero__side--a" data-depth="-0.55" src="assets/p-salad.webp" alt="" width="1100" height="866">
+    <img class="hero__side hero__side--b" data-depth="-0.8" src="assets/p-choco.webp" alt="" width="949" height="885">
     <div class="hero__text">
-      <h1>Ужин у&nbsp;<em>живого огня</em></h1>
-      <p class="lead">Мясо, рыба и&nbsp;овощи с&nbsp;углей, хлеб из&nbsp;дровяной печи. Плит на&nbsp;кухне нет.</p>
+      <p>Мясо, рыба и&nbsp;овощи с&nbsp;углей, хлеб из&nbsp;дровяной печи. Плит на&nbsp;кухне нет.</p>
       <div class="hero__actions">
-        <a class="btn btn--brass" href="#book">Забронировать стол<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--ghost" href="#menu">Смотреть меню</a>
+        <a class="btn btn--flame" href="#book">Забронировать стол<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--line" href="#menu">Смотреть меню</a>
       </div>
     </div>
-    <img class="hero__plate" src="assets/p-meat.webp" alt="Говядина с углей на лепёшке из печи">
-    <ul class="hero__info">
-      <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Москва, Пятницкая, 31</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Ежедневно, 12:00&ndash;00:00</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+74951204567">+7 495 120-45-67</a></li>
-    </ul>
+      <ul class="hero__info">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Москва, Пятницкая, 31</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Ежедневно, 12:00&ndash;00:00</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+74951204567">+7 495 120-45-67</a></li>
+      </ul>
   </section>
 
   <section class="about" id="about">
     <div class="about__text">
-      <h2>Кухня <em>на&nbsp;дровах</em></h2>
-      <p>Гриль и&nbsp;дровяная печь стоят посреди зала. Повара готовят у&nbsp;вас на&nbsp;глазах: стейки на&nbsp;открытом пламени, рыбу на&nbsp;углях, щёки и&nbsp;рёбра в&nbsp;остывающей печи.</p>
-      <p>Дрова берём дубовые и&nbsp;вишнёвые. Лепёшку печём весь вечер и&nbsp;приносим к&nbsp;каждому столу.</p>
-      <dl class="facts">
-        <div><dt>40</dt><dd>мест в&nbsp;главном зале</dd></div>
-        <div><dt>8</dt><dd>мест у&nbsp;стойки перед грилем</dd></div>
-        <div><dt>12</dt><dd>гостей в&nbsp;отдельном кабинете</dd></div>
-      </dl>
+      <h2>Огонь посреди зала</h2>
+      <p>Гриль и&nbsp;дровяная печь стоят в&nbsp;центре. Повара готовят у&nbsp;вас на&nbsp;глазах. Дрова берём дубовые и&nbsp;вишнёвые.</p>
     </div>
-    <div class="about__photos">
-      <img class="a1" src="assets/chef.jpg" alt="Повара у раздачи под медными лампами" loading="lazy">
-      <img class="a2" src="assets/flame.jpg" alt="Стейк на решётке в пламени" loading="lazy">
+    <div class="hall">
+      <div class="hall__view">
+        <img src="assets/hall.webp" srcset="assets/hall-2560.webp 2560w, assets/hall.webp 3840w" sizes="(max-width: 860px) 178vw, 100vw" alt="Полный зал: круглый каменный очаг под бронзовым колпаком, два повара у гриля, стойка с кожаными креслами, оливковые деревья и плетёные лампы" width="3840" height="2160" loading="lazy" decoding="async">
+        <video class="hall__fire" src="assets/hall.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      </div>
+      <ul class="hall__seats">
+        <li><b>40 мест</b> в&nbsp;главном зале</li>
+        <li><b>8 мест</b> у&nbsp;стойки перед грилем</li>
+        <li><b>12 мест</b> в&nbsp;отдельном кабинете</li>
+      </ul>
     </div>
   </section>
 
+  <section class="fire" aria-label="Три способа готовить на огне">
+    <div class="fire__panel"><img src="assets/hero.jpg" alt="Стейк на кости у открытого пламени" loading="lazy"><div><h2>Пламя</h2><p>Стейки на&nbsp;открытом огне.</p></div></div>
+    <div class="fire__panel"><div class="fire__pair"><img src="assets/fish-grill.jpg" alt="Целая рыба на решётке над углями" loading="lazy"><img src="assets/veg-skewers.jpg" alt="Грибы, перец и цукини на решётке" loading="lazy"></div><div><h2>Угли</h2><p>Рыба и&nbsp;овощи на&nbsp;решётке.</p></div></div>
+    <div class="fire__panel"><img src="assets/hearth.jpg" alt="Мясо на кости томится в чугунных котлах на углях" loading="lazy"><div><h2>Печь</h2><p>Щёки и&nbsp;рёбра томятся в&nbsp;чугунах на&nbsp;углях.</p></div></div>
+  </section>
+
   <section class="set" id="set" aria-labelledby="set-title">
-    <svg class="set__wave" viewBox="0 0 100 500" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 0H50C34 60 34 110 50 170S66 280 50 340 34 450 50 500H0Z"/>
-    </svg>
-    <div class="set__head">
-      <h2 id="set-title">Ужин <em>у&nbsp;огня</em></h2>
-      <p>Сет из&nbsp;пяти подач. Шеф меняет его каждую неделю.</p>
-      <p class="set__price">4&nbsp;900&nbsp;₽ <span>на&nbsp;гостя</span></p>
-      <a class="btn btn--wine" href="#book">Заказать сет<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <img class="set__bg" src="assets/embers.jpg" alt="" loading="lazy">
+    <div class="set__track">
+      <div class="set__head">
+        <h2 id="set-title">Ужин у&nbsp;огня</h2>
+        <p>Сет из&nbsp;пяти подач. Шеф меняет его каждую неделю.</p>
+        <p class="set__price">4&nbsp;900&nbsp;₽ <span>на&nbsp;гостя</span></p>
+        <a class="btn btn--flame" href="#book">Заказать сет<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ol class="set__list">
+        <li class="course"><img src="assets/p-salad.webp" alt="Салат со свёклой и авокадо" loading="lazy"><div><h3>Свёкла с&nbsp;углей</h3><p>Хумус из&nbsp;свёклы, авокадо, руккола, лимон</p></div></li>
+        <li class="course"><img src="assets/p-fish.webp" alt="Сибас на табуле" loading="lazy"><div><h3>Сибас на&nbsp;решётке</h3><p>Табуле с&nbsp;зеленью, авокадо, соус из&nbsp;печёного перца</p></div></li>
+        <li class="course"><img src="assets/p-pasta.webp" alt="Тальятелле с томатами" loading="lazy"><div><h3>Тальятелле</h3><p>Томаты из&nbsp;печи, каперсы, оливки</p></div></li>
+        <li class="course"><img src="assets/p-meat.webp" alt="Говядина на лепёшке" loading="lazy"><div><h3>Говядина на&nbsp;лепёшке</h3><p>Вырезка с&nbsp;углей, сладкий перец, черри</p></div></li>
+        <li class="course"><img src="assets/p-choco.webp" alt="Шоколад с фисташкой" loading="lazy"><div><h3>Шоколад и&nbsp;фисташка</h3><p>Тёмный шоколад, жареная фисташка, карамель</p></div></li>
+      </ol>
     </div>
-    <ol class="set__list">
-      <li class="course"><img src="assets/p-salad.webp" alt="Салат со свёклой и авокадо" loading="lazy"><div><h3>Свёкла с&nbsp;углей</h3><p>Хумус из&nbsp;свёклы, авокадо, руккола, лимон</p></div></li>
-      <li class="course"><img src="assets/p-fish.webp" alt="Сибас на табуле" loading="lazy"><div><h3>Сибас на&nbsp;решётке</h3><p>Табуле с&nbsp;зеленью, авокадо, соус из&nbsp;печёного перца</p></div></li>
-      <li class="course"><img src="assets/p-pasta.webp" alt="Тальятелле с томатами" loading="lazy"><div><h3>Тальятелле</h3><p>Томаты из&nbsp;печи, каперсы, оливки</p></div></li>
-      <li class="course"><img src="assets/p-meat.webp" alt="Говядина на лепёшке" loading="lazy"><div><h3>Говядина на&nbsp;лепёшке</h3><p>Вырезка с&nbsp;углей, сладкий перец, черри</p></div></li>
-      <li class="course"><img src="assets/p-choco.webp" alt="Шоколад с фисташкой" loading="lazy"><div><h3>Шоколад и&nbsp;фисташка</h3><p>Тёмный шоколад, жареная фисташка, карамель</p></div></li>
-    </ol>
   </section>
 
   <section class="menu" id="menu" aria-labelledby="menu-title">
     <figure class="menu__photo">
-      <img class="is-on" src="assets/dish.jpg" alt="Рибай на решётке над углями" loading="lazy">
-      <img src="assets/coals.jpg" alt="Рыба готовится на углях" loading="lazy">
-      <img src="assets/hearth.jpg" alt="Чугунный котёл с овощами в очаге" loading="lazy">
+      <img class="is-on" src="assets/flame.jpg" alt="Стейк на решётке в пламени" loading="lazy">
+      <img src="assets/fish-smoke.jpg" alt="Рыба на решётке, над ней дым" loading="lazy">
+      <img src="assets/veg-grill.jpg" alt="Спаржа и сладкий перец на гриле" loading="lazy">
     </figure>
     <div class="menu__body">
-      <h2 id="menu-title">Меню <em>ZOLA</em></h2>
+      <h2 id="menu-title">Меню ZOLA</h2>
       <div class="tabs" role="tablist" aria-label="Разделы меню">
         <button type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true">Мясо</button>
         <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Рыба</button>
@@ -128,31 +136,37 @@
   <section class="bread" aria-labelledby="bread-title">
     <img src="assets/bread.jpg" alt="Лепёшки на поду дровяной печи" loading="lazy">
     <div class="bread__text">
-      <h2 id="bread-title">Хлеб <em>из&nbsp;печи</em></h2>
+      <h2 id="bread-title">Хлеб из&nbsp;печи</h2>
       <p>Горячую лепёшку с&nbsp;кунжутом приносим к&nbsp;каждому столу. К&nbsp;ней сливочное масло с&nbsp;солью и&nbsp;зелёным луком. Бесплатно.</p>
     </div>
   </section>
 
-  <section class="banquets" id="banquets" aria-labelledby="banquets-title">
-    <div class="banquets__photos">
-      <img class="b1" src="assets/hall3.jpg" alt="Кабинет за бархатной шторой" loading="lazy">
-      <img class="b2" src="assets/candle.jpg" alt="Свеча и бокал на столе" loading="lazy">
+  <section class="night" aria-label="Вечер в ZOLA">
+    <div class="night__stage">
+      <img class="night__bg" data-still="assets/glass/f230.webp" src="assets/glass/f001.webp" alt="Бокал красного вина на деревянном столе, рядом бутылка, подсвечник и гранат, позади горит очаг" width="1600" height="900" loading="lazy">
+      <canvas class="night__cv seq" aria-hidden="true"></canvas>
+      <h2 class="night__title">Вечер у&nbsp;очага</h2>
     </div>
+  </section>
+
+  <section class="banquets" id="banquets" aria-labelledby="banquets-title">
+    <img class="banquets__bg" data-para src="assets/banquet.webp" alt="Кабинет за терракотовой шторой: длинный стол накрыт к ужину" loading="lazy">
     <div class="banquets__text">
-      <h2 id="banquets-title">Банкеты <em>и&nbsp;ужины</em></h2>
+      <h2 id="banquets-title">Банкеты и&nbsp;ужины</h2>
       <p>Дни рождения, ужины с&nbsp;командой, семейные праздники. Закроем кабинет или весь зал, шеф соберёт меню под&nbsp;ваш бюджет.</p>
       <ul class="opts">
         <li><b>Кабинет</b><span>до&nbsp;12 гостей</span></li>
         <li><b>Весь зал</b><span>до&nbsp;40 гостей</span></li>
         <li><b>Сет от&nbsp;шефа</b><span>от&nbsp;4&nbsp;900&nbsp;₽ на&nbsp;гостя</span></li>
       </ul>
-      <a class="btn btn--brass" href="tel:+74951204567"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Обсудить банкет</a>
+      <a class="btn btn--light" href="tel:+74951204567"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Обсудить банкет</a>
     </div>
   </section>
 
   <section class="book" id="book" aria-labelledby="book-title">
+    <canvas class="book__embers" aria-hidden="true"></canvas>
     <div class="book__info">
-      <h2 id="book-title">Ждём вас <em>в&nbsp;ZOLA</em></h2>
+      <h2 id="book-title">Ждём вас в&nbsp;ZOLA</h2>
       <ul class="contacts">
         <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Москва, Пятницкая, 31</b>5&nbsp;минут пешком от&nbsp;метро Новокузнецкая</span></li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span><b>Ежедневно, 12:00&ndash;00:00</b>Кухня работает до&nbsp;23:00</span></li>
@@ -161,12 +175,12 @@
     </div>
     <form class="form" novalidate>
       <p class="form__title">Забронировать стол</p>
-      <div class="field"><label for="f-name">Имя</label><input id="f-name" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="f-phone">Телефон</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7 900 000-00-00"></div>
-      <div class="field"><label for="f-date">Дата</label><input id="f-date" name="date" type="date" required></div>
+      <div class="field"><label for="f-name">Имя</label><input id="f-name" name="name" autocomplete="name" maxlength="80" required></div>
+      <div class="field"><label for="f-phone">Телефон</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" required placeholder="+7 900 000-00-00"></div>
+      <div class="field"><label for="f-date">Дата</label><select id="f-date" name="date" required></select></div>
       <div class="field"><label for="f-time">Время</label><select id="f-time" name="time"><option>13:00</option><option>15:00</option><option>18:00</option><option selected>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option></select></div>
       <div class="field"><label for="f-guests">Гостей</label><select id="f-guests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7-12</option></select></div>
-      <button class="btn btn--wine" type="submit">Забронировать<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="btn btn--flame" type="submit">Забронировать<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       <p class="hint">Без предоплаты. Перезвоним, чтобы подтвердить.</p>
       <p class="status" role="status" aria-live="polite"></p>
     </form>
@@ -175,11 +189,13 @@
 </main>
 
 <footer class="foot">
-  <span class="foot__logo">ZOLA</span>
-  <span>Концепт для портфолио. Фото: Unsplash</span>
+  <span class="foot__logo" translate="no" aria-hidden="true">ZOLA</span>
+  <span>Концепт для портфолио. Фото: Unsplash, rawpixel. Огонь в зале: Mixkit. Зал, кабинет и бокал: Google Flow. 3D-модели: Poly Haven</span>
 </footer>
 
-<script src="https://unpkg.com/lenis@1.3.32/dist/lenis.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="script.js" defer></script>
 </body>
 </html>

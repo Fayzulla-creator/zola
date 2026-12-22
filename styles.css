@@ -165,7 +165,7 @@ section[id] { scroll-margin-top: 70px; }
 .night.is-ready .night__cv { opacity: 1; }
 .night.is-scrub { height: 280svh; }
 .night.is-scrub .night__stage { position: sticky; top: 0; }
-.night__stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 5, 3, .85), rgba(10, 5, 3, 0) 45%); }
+.night__stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 5, 3, .7), rgba(10, 5, 3, 0) 40%); }
 .night__title { position: absolute; z-index: 1; left: var(--side); bottom: 8svh; max-width: 5em; }
 
 /* 8. banquets */

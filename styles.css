@@ -56,15 +56,15 @@ section[id] { scroll-margin-top: 70px; }
 .nav__links a:hover { text-decoration: underline; }
 .nav .btn { min-height: 44px; }
 
-/* 1. hero: giant type, the dish laid over it, small plates at other depths */
+/* 1. hero: giant type over the dish, small plates at other depths */
 .hero { position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; background: var(--coal); }
 .hero__bg { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero::after { content: ""; position: absolute; z-index: 0; inset: 0; background: linear-gradient(0deg, rgba(10, 5, 3, .8), rgba(10, 5, 3, 0) 45%), linear-gradient(180deg, rgba(10, 5, 3, .55), rgba(10, 5, 3, 0) 22%); }
 .hero__embers, .book__embers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero__embers { z-index: 4; }
 .hero__title { position: absolute; left: var(--side); right: var(--side); top: 15svh; display: grid; font-size: min(23vw, 39svh); line-height: .82; }
-.hero__title span { position: relative; z-index: 1; }
-.hero__title span:nth-child(2) { justify-self: end; z-index: 3; text-shadow: 0 8px 30px rgba(8, 3, 1, .7); }
+.hero__title span { position: relative; z-index: 3; text-shadow: 0 8px 30px rgba(8, 3, 1, .7); }
+.hero__title span:nth-child(2) { justify-self: end; }
 .hero__plate { position: absolute; z-index: 2; left: 60%; top: 60%; width: min(48vw, 88svh); translate: -50% -50%; filter: drop-shadow(0 40px 50px rgba(8, 3, 1, .7)); }
 .hero__side { position: absolute; z-index: 3; filter: drop-shadow(0 24px 30px rgba(8, 3, 1, .65)); }
 .hero__side--a { width: 15vw; right: -5vw; top: 62%; }

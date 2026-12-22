@@ -112,7 +112,7 @@ if (window.gsap && window.ScrollTrigger && window.Lenis && !reduce) {
     } });
   }
   const hero = document.querySelector('.hero'), night = document.querySelector('.night');
-  scrubSequence(night, 'assets/glass', [{ el: night.querySelector('.night__title'), band: [0.25, 0.55, 2, 3], y: p => Math.max(0, 0.55 - p) * 120 }], 297, 0.63);
+  scrubSequence(night, 'assets/wine', [{ el: night.querySelector('.night__title'), band: [0.25, 0.55, 2, 3], y: p => Math.max(0, 0.55 - p) * 120 }], 200, 0.63);
   embers(hero.querySelector('.hero__embers'), { count: 60 });
   embers(document.querySelector('.book__embers'), { seed: 1407, count: 50, rise: 30 });
 

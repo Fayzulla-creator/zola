@@ -44,12 +44,12 @@ if (window.gsap && window.ScrollTrigger && window.Lenis && !reduce) {
   gsap.ticker.lagSmoothing(0);
 
   // Scroll-scrubbed image sequence. The files stay compressed in <img>; only a window of frames around the current
-  // one is decoded, plus every 16th frame for fast flings. Neighbouring frames are cross-blended, so a slow scroll
+  // one is decoded, plus every 32nd frame for fast flings. Neighbouring frames are cross-blended, so a slow scroll
   // moves on every screen refresh instead of stepping, and the picture always comes to rest on one sharp frame.
   const band = (p, a, b, c, d) => Math.max(0, Math.min(1, (p - a) / (b - a), (d - p) / (d - c)));
   const show = (el, o, y) => { el.style.opacity = o; el.style.visibility = o < 0.02 ? 'hidden' : 'visible'; el.style.transform = `translateY(${y}px)`; };
   function scrubSequence(section, dir, caps, files, fx) {
-    const step = innerWidth < 860 ? 2 : 1, N = Math.floor((files - 1) / step) + 1, AHEAD = 10, KEY = 16;
+    const step = innerWidth < 860 ? 2 : 1, N = Math.floor((files - 1) / step) + 1, AHEAD = 10, KEY = 32;
     const cv = section.querySelector('canvas.seq'), ctx = cv.getContext('2d', { alpha: false });
     const imgs = new Array(N).fill(null), ready = new Array(N).fill(null), busy = new Set(), missing = new Set();
     let pos = 0, target = 0, shown = -1, centre = 0, vis = true, started = false, dirty = false, moved = 0;
@@ -114,7 +114,7 @@ if (window.gsap && window.ScrollTrigger && window.Lenis && !reduce) {
     } });
   }
   const hero = document.querySelector('.hero'), night = document.querySelector('.night');
-  scrubSequence(night, 'assets/wine', [{ el: night.querySelector('.night__title'), band: [0.25, 0.55, 2, 3], y: p => Math.max(0, 0.55 - p) * 120 }], 200, 0.63);
+  scrubSequence(night, 'assets/evening', [{ el: night.querySelector('.night__title'), band: [0.25, 0.55, 2, 3], y: p => Math.max(0, 0.55 - p) * 120 }], 400, 0.63);
   embers(hero.querySelector('.hero__embers'), { count: 60 });
   embers(document.querySelector('.book__embers'), { seed: 1407, count: 50, rise: 30 });
 

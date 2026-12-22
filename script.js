@@ -32,9 +32,6 @@ function embers(canvas, { seed = 2112, count = 70, rise = 38, sway = 22 } = {}) 
   });
 }
 
-// reduced motion: no scrubbing, so show a mid-orbit frame instead of the first one
-if (reduce) document.querySelectorAll('[data-still]').forEach(im => { im.src = im.dataset.still; });
-
 // smooth wheel scroll on one loop with GSAP; touch stays native
 if (window.gsap && window.ScrollTrigger && window.Lenis && !reduce) {
   gsap.registerPlugin(ScrollTrigger);
@@ -43,100 +40,7 @@ if (window.gsap && window.ScrollTrigger && window.Lenis && !reduce) {
   gsap.ticker.add(time => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 
-  // Scroll-scrubbed image sequence. The files stay compressed in <img>; only a window of frames around the current
-  // one is decoded, plus every 32nd frame for fast flings. A computer unpacks 30-60 Full HD frames a second, so the faster
-  // the scroll, the sparser the frames it takes (every 2nd, 4th, 8th), always ahead of the movement. Neighbours are
-  // cross-blended on every screen refresh, and the picture always comes to rest on one sharp frame.
-  const band = (p, a, b, c, d) => Math.max(0, Math.min(1, (p - a) / (b - a), (d - p) / (d - c)));
-  const show = (el, o, y) => { el.style.opacity = o; el.style.visibility = o < 0.02 ? 'hidden' : 'visible'; el.style.transform = `translateY(${y}px)`; };
-  function scrubSequence(section, dir, caps, files, fx) {
-    const step = innerWidth < 860 ? 2 : 1, N = Math.floor((files - 1) / step) + 1, AHEAD = 12, KEY = 32;
-    const cv = section.querySelector('canvas.seq'), ctx = cv.getContext('2d', { alpha: false });
-    const imgs = new Array(N).fill(null), ready = new Array(N).fill(null), busy = new Set(), missing = new Set();
-    let pos = 0, target = 0, shown = -1, centre = 0, vis = true, started = false, dirty = false, moved = 0, speed = 0, stride = 1;
-    // <img>, not fetch(): the page must also work when opened straight from disk (file://)
-    // Download: every 16th frame first, so the whole turn moves within a second even on a slow line, then every 4th,
-    // then whatever is nearest to the reader. Eight at a time; one by one the picture stood still on a first visit.
-    const asked = new Set(); let all = false;
-    function fetchNext() {
-      let i = -1;
-      for (const k of [16, 4]) for (let j = 0; j < N && i < 0; j += k) if (!asked.has(j)) i = j;
-      for (let d = 0; d < N && i < 0; d++) i = [centre + d, centre - d].find(j => j >= 0 && j < N && !asked.has(j)) ?? -1;
-      if (i < 0 || (!all && i % 16)) return;
-      asked.add(i);
-      const im = new Image();
-      im.onload = () => { imgs[i] = im; pump(); fetchNext(); };
-      im.onerror = fetchNext;
-      im.src = `${dir}/f${String(i * step + 1).padStart(3, '0')}.webp`;
-    }
-    const fetchAll = () => { for (let n = 0; n < 8; n++) fetchNext(); };
-    // decode() works off the main thread; createImageBitmap() here blocked it for 11 ms a frame.
-    // Three at a time, only files that have arrived.
-    const keep = i => i % KEY === 0 || Math.abs(i - centre) <= (i % stride ? AHEAD : Math.max(AHEAD, stride * 6));
-    const waits = i => imgs[i] && keep(i) && !ready[i] && !busy.has(i) && !missing.has(i);
-    async function pump() {
-      if (busy.size >= 3 || !started) return;
-      let next = -1;
-      const dir = speed < 0 ? -stride : stride, from = (speed < 0 ? Math.ceil : Math.floor)(pos / stride) * stride, far = Math.max(AHEAD / stride, 6);
-      for (let k = 0; k <= far && next < 0; k++) next = [from + k * dir, stride === 1 ? from - k * dir : -1].find(waits) ?? -1;
-      if (next < 0) next = ready.findIndex((r, i) => i % KEY === 0 && waits(i));
-      if (next < 0) return;
-      busy.add(next); pump();
-      try {
-        const im = imgs[next]; await im.decode();
-        ready[next] = keep(next) ? im : null; dirty = true;
-        // reveal the canvas only once it has something to show, never as an empty black box
-        if (ready[next] && !section.classList.contains('is-ready')) { fit(); section.classList.add('is-ready'); }
-      } catch (e) { ready[next] = null; missing.add(next); }
-      busy.delete(next); pump();
-    }
-    function around(c) { centre = c; ready.forEach((r, i) => { if (r && !keep(i)) ready[i] = null; }); pump(); }
-    function paint(im, alpha) {
-      const W = cv.width, H = cv.height, s = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
-      ctx.globalAlpha = alpha;
-      // keep the subject (fx of the way across the frame) in view on narrow screens
-      ctx.drawImage(im, Math.min(0, Math.max(W - w, W / 2 - fx * w)), (H - h) / 2, w, h);
-    }
-    function draw() {
-      shown = pos; dirty = false;
-      let a = Math.floor(pos), b = a + 1;
-      while (a >= 0 && !ready[a]) a--;
-      while (b < N && !ready[b]) b++;
-      if (a < 0 && b >= N) return;
-      // blend only close frames: far apart they would show as a double image
-      if (a >= 0 && b < N && b - a <= 8) { const f = (pos - a) / (b - a); paint(ready[a], 1); if (f > 0.02) paint(ready[b], f); }
-      else paint(ready[a < 0 || (b < N && b - pos < pos - a) ? b : a], 1);
-    }
-    function fit() { cv.width = innerWidth; cv.height = innerHeight; draw(); }
-    section.classList.add('is-scrub');
-    addEventListener('resize', fit);
-    // the first rough set (1.5 MB) comes once the page itself has loaded, the rest when the reader is two screens away
-    if (document.readyState === 'complete') fetchAll(); else addEventListener('load', fetchAll);
-    new IntersectionObserver(e => {
-      if (!e[0].isIntersecting || started) return;
-      started = all = true; around(Math.round(target)); fetchAll();
-    }, { rootMargin: '200% 0px' }).observe(section);
-    new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(section);
-    gsap.ticker.add((t, dt) => {
-      if (!vis || !started || !dt) return;
-      // follow the scroll exactly while it moves; whole-frame steps made a slow scroll stutter. Settle on a sharp frame after it stops.
-      if (performance.now() - moved > 160) target = Math.round(target);
-      const was = pos;
-      pos += (target - pos) * (1 - Math.exp(-dt / 110));
-      speed += ((pos - was) / dt * 1000 - speed) * 0.2; // frames a second
-      const v = Math.abs(speed), s = v < 24 ? 1 : v < 60 ? 2 : v < 140 ? 4 : 8;
-      if (s !== stride) { stride = s; pump(); }
-      if (Math.abs(target - pos) < 0.01) pos = target;
-      if (Math.round(pos) !== centre) around(Math.round(pos));
-      if (pos !== shown || dirty) draw();
-    });
-    ScrollTrigger.create({ trigger: section, start: 'top 70%', end: 'bottom bottom', onUpdate: s => {
-      const p = s.progress; target = p * (N - 1); moved = performance.now();
-      caps.forEach(c => show(c.el, band(p, ...c.band), c.y ? c.y(p) : 0));
-    } });
-  }
-  const hero = document.querySelector('.hero'), night = document.querySelector('.night');
-  scrubSequence(night, 'assets/evening', [{ el: night.querySelector('.night__title'), band: [0.25, 0.55, 2, 3], y: p => Math.max(0, 0.55 - p) * 120 }], 400, 0.63);
+  const hero = document.querySelector('.hero');
   embers(hero.querySelector('.hero__embers'), { count: 60 });
   embers(document.querySelector('.book__embers'), { seed: 1407, count: 50, rise: 30 });
 
@@ -177,7 +81,7 @@ if (window.gsap && window.ScrollTrigger && window.Lenis && !reduce) {
   });
 
   // section headings slide up inside a clip, once
-  gsap.utils.toArray('.about h2, .menu h2, .bread h2, .banquets h2, .book h2').forEach(el => {
+  gsap.utils.toArray('.about h2, .menu h2, .bread h2, .banquets h2, .street h2, .book h2').forEach(el => {
     el.innerHTML = `<span class="reveal-mask"><span class="reveal-line">${el.innerHTML}</span></span>`;
     gsap.fromTo(el.firstChild.firstChild, { yPercent: 105 }, { yPercent: 0, duration: 1, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
   });

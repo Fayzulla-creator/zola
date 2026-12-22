@@ -158,17 +158,7 @@ section[id] { scroll-margin-top: 70px; }
 .bread__text h2 { font-size: min(17vw, 34svh); line-height: .82; }
 .bread__text p { max-width: 34rem; }
 
-/* 7. night: camera orbit around the glass, scrubbed */
-.night__stage { position: relative; height: 100svh; overflow: hidden; }
-.night__bg, .night__cv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.night__cv { opacity: 0; }
-.night.is-ready .night__cv { opacity: 1; }
-.night.is-scrub { height: 280svh; }
-.night.is-scrub .night__stage { position: sticky; top: 0; }
-.night__stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 5, 3, .7), rgba(10, 5, 3, 0) 40%); }
-.night__title { position: absolute; z-index: 1; left: var(--side); bottom: 8svh; max-width: 5em; }
-
-/* 8. banquets */
+/* 7. banquets */
 .banquets { position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; display: grid; justify-items: end; align-items: center; padding: clamp(5rem, 9vw, 8rem) var(--side); }
 .banquets__bg { position: absolute; z-index: -2; width: 100%; height: 118%; top: -9%; left: 0; object-fit: cover; }
 .banquets::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(10, 5, 3, 0) 35%, rgba(10, 5, 3, .78) 62%); }
@@ -176,6 +166,14 @@ section[id] { scroll-margin-top: 70px; }
 .opts { width: 100%; }
 .opts li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .8rem 0; border-top: 1px solid rgba(246, 236, 223, .35); }
 .opts b { font: 800 2.4rem/1 var(--serif); text-transform: uppercase; }
+
+/* 8. street: the restaurant from outside */
+.street { position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; display: grid; align-items: end; padding: clamp(5rem, 9vw, 8rem) var(--side) clamp(2.5rem, 5vw, 4.5rem); }
+.street__bg { position: absolute; z-index: -2; width: 100%; height: 118%; top: -9%; left: 0; object-fit: cover; object-position: 50% 42%; }
+.street::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(20deg, rgba(10, 5, 3, .85), rgba(10, 5, 3, 0) 52%); }
+.street__text { display: grid; gap: 1.4rem; justify-items: start; max-width: 40rem; }
+.street__text h2 { font-size: clamp(3.2rem, 6vw, 7.2rem); }
+.street__text p { max-width: 26em; }
 
 .book { position: relative; overflow: hidden; isolation: isolate; background: linear-gradient(90deg, rgba(18, 13, 11, .6), rgba(18, 13, 11, .1) 60%), url(assets/table.webp) center / cover; color: var(--bone); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); padding: clamp(5rem, 9vw, 8rem) var(--side); align-items: center; }
 .book__info { display: grid; gap: 2.5rem; }
@@ -235,6 +233,7 @@ section[id] { scroll-margin-top: 70px; }
   .banquets { justify-items: start; padding-top: 72vw; }
   .banquets__bg { height: 115vw; top: -6vw; }
   .banquets::after { background: linear-gradient(rgba(18, 13, 11, 0) 45vw, var(--coal) 102vw); }
+  .street::after { background: linear-gradient(0deg, rgba(10, 5, 3, .92), rgba(10, 5, 3, 0) 58%); }
   .field, .field:nth-of-type(n+3) { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
